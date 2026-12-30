@@ -73,7 +73,7 @@
 | I9 | P1 | S | DebugConfig.java / DbDebugConfig.java | `System.out` DB url/user at startup → delete debug configs |
 | I10 | P1 | S | GlobalExceptionHandler.java:45 | Leaks message+classname, missing handlers → mask + add |
 | I11 | P0 | S | application.yaml:73 / GroqClient.java:33 | Hardcoded real Simli api-key/face-id committed → remove default, rotate key |
-| I12 | P2 | S | GroqDiagnosticController.java:29 | Misleading `anthropicClient` field, prod diag endpoint → rename/restrict |
+| I12 | P2 | S | GroqDiagnosticController.java:29 | Misleading client field name, prod diag endpoint → rename/restrict |
 | I13 | P2 | S | model/*.java | No `@Version` on sessions → add |
 | I14 | P2 | S | LiveVoice/Whisper/Vosk impls | Blocking HTTP no timeout → set client timeouts |
 

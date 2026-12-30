@@ -26,12 +26,12 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class GroqDiagnosticController {
 
-    private final GroqClient anthropicClient;
+    private final GroqClient groqClient;
 
     @GetMapping("/groq")
     public ResponseEntity<Map<String, Object>> testGroq() {
         try {
-            String response = anthropicClient.ask(
+            String response = groqClient.ask(
                     "Reply with exactly this JSON and nothing else: {\"status\":\"ok\",\"message\":\"Groq is working\"}"
             );
             log.info("Groq diagnostic OK. Response: {}", response);

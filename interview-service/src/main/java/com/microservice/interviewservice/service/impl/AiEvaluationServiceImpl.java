@@ -16,7 +16,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AiEvaluationServiceImpl implements AiEvaluationService {
 
-    private final GroqClient anthropicClient;
+    private final GroqClient groqClient;
     private final ObjectMapper    objectMapper;
 
     @Override
@@ -25,14 +25,14 @@ public class AiEvaluationServiceImpl implements AiEvaluationService {
             return new AiEvaluationResult(0.1, "No answer was provided.");
         }
         try {
-            log.info("Calling Claude to evaluate answer [questionId={}]", question.getId());
-            String rawText = anthropicClient.ask(buildPrompt(question, transcription));
+            log.info("Calling Groq to evaluate answer [questionId={}]", question.getId());
+            String rawText = groqClient.ask(buildPrompt(question, transcription));
             String json    = GroqClient.stripJsonFences(rawText);
             AiEvaluationResult result = parse(json);
             log.info("AI evaluation complete [questionId={}, score={}]", question.getId(), result.overallScore());
             return result;
         } catch (Exception ex) {
-            log.error("AI evaluation FAILED — using fallback. Check ANTHROPIC_API_KEY. [questionId={}, reason={}]",
+            log.error("AI evaluation FAILED — using fallback. Check GROQ_API_KEY. [questionId={}, reason={}]",
                       question.getId(), ex.getMessage());
             return AiEvaluationResult.fallback();
         }
