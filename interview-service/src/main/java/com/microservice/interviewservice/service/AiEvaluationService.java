@@ -6,7 +6,7 @@ import com.microservice.interviewservice.model.Question;
 /**
  * Scores a candidate's answer to an interview question.
  *
- * The default implementation sends the question + transcription to Claude
+ * The default implementation sends the question + transcription to Groq
  * and parses a structured score + feedback. Falls back gracefully on failure.
  */
 public interface AiEvaluationService {

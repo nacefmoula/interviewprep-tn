@@ -34,7 +34,7 @@ public class ReportGenerationServiceImpl implements ReportGenerationService {
     private final InterviewSessionRepository sessionRepository;
     private final ResponseRepository responseRepository;
     private final PerformanceReportRepository reportRepository;
-    private final GroqClient anthropicClient;
+    private final GroqClient groqClient;
     private final ObjectMapper objectMapper;
 
     @Override
@@ -133,7 +133,7 @@ public class ReportGenerationServiceImpl implements ReportGenerationService {
                                           PreparationLevelEnum level) {
         try {
             String prompt = buildNarrativePrompt(session, responses, globalScore, level);
-            String raw = anthropicClient.ask(prompt);
+            String raw = groqClient.ask(prompt);
             String json = GroqClient.stripJsonFences(raw);
             return parseNarrative(json);
         } catch (Exception ex) {
